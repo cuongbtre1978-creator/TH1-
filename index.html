@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cặp oxi hóa – khử của kim loại</title>
+<style>
+:root{--navy:#12304f;--dk:#0f2a47;--orange:#c8782a;--panel:#edf1f8;--ink:#1b2b3c;--muted:#5d6f84;--teal:#1c9aab;--bg:#d9e0ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;transform-origin:center;color:var(--ink);overflow:hidden}
+.lab{position:absolute;left:64px;top:24px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--orange)}
+h1{position:absolute;left:64px;top:46px;margin:0;font:700 42px Cambria,Georgia,serif;color:var(--navy);white-space:nowrap}
+sup,sub{font-size:.58em;line-height:0}
+.row{position:absolute;left:64px;width:696px;height:94px;background:var(--panel);border-radius:14px;display:flex;align-items:center;padding:0 20px;gap:12px;font:700 36px Calibri,"Segoe UI",Arial,sans-serif;color:var(--navy);white-space:nowrap}
+.row .r{margin-left:auto}
+.cell{display:block;text-align:center;height:56px;line-height:52px;overflow:hidden;white-space:nowrap;border:2.5px dashed #8fa3bd;background:#fff;border-radius:10px;font:700 32px Calibri,"Segoe UI",Arial,sans-serif;color:var(--navy);outline:none;cursor:text;padding:0 8px}
+.cell:empty::before{content:attr(data-ph);color:#9aa9bd;font-size:16px;font-weight:400}
+.cell:focus{border:2.5px solid var(--orange)}
+.cell.e{width:128px}
+.cell.teal{width:214px;background:var(--teal);border-color:#fff;color:#fff}
+.cell.teal:empty::before{color:rgba(255,255,255,.75)}
+.cell.ok{border:3.5px solid #2e9e5b}.cell.bad{border:3.5px solid #d6402f}
+#sen{position:absolute;left:64px;top:474px;width:696px;font-size:20px;line-height:46px}
+.cell.in{display:inline-block;width:150px;height:38px;line-height:34px;font-size:20px;vertical-align:middle;margin:0 3px}
+.cell.in:empty::before{font-size:14px}
+#gen{position:absolute;left:788px;top:164px;width:428px;height:404px;background:var(--dk);border-radius:16px;padding:18px 24px;color:#fff}
+#gen h2{margin:0;text-align:center;font:700 22px Cambria,Georgia,serif;color:#e0903f}
+#fm{display:table;margin:10px auto 0}
+#fm .t{font:700 44px Calibri,"Segoe UI",Arial,sans-serif;white-space:nowrap}
+#fm .l{display:flex;justify-content:space-between;font-size:15px;color:#d5deea;margin-top:2px}
+#gen .cell.multi{margin-top:14px;height:170px;line-height:1.4;font-size:20px;font-weight:400;text-align:left;white-space:pre-wrap;padding:10px 12px;background:rgba(255,255,255,.08);border-color:#8fa3bd;color:#fff;overflow:auto;border-style:dashed}
+#gen .cell.multi:empty::before{color:#9fb0c7;font-size:17px}
+#defans{display:none;margin-top:10px;font-size:17px;line-height:1.35;color:#fff;background:rgba(224,144,63,.22);border-left:4px solid #e0903f;padding:8px 12px;border-radius:6px}
+#defans.on{display:block}
+#know{position:absolute;left:64px;top:588px;width:1152px;height:78px;background:var(--panel);border:3px solid var(--orange);border-radius:12px;padding:10px 18px;font-size:18px;line-height:1.45}
+.ft{position:absolute;left:64px;bottom:12px;font-size:13px;color:var(--muted)}
+#ctl{position:absolute;right:64px;top:26px;display:flex;gap:8px;align-items:center}
+#sc{font-weight:700;color:var(--navy);margin-right:6px;font-size:17px}
+button{font:700 15px Calibri,"Segoe UI",Arial,sans-serif;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--navy);color:#fff}
+button.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+#activity-tools{position:absolute;left:64px;right:64px;top:101px;height:52px;display:flex;gap:12px;color:var(--navy)}
+#timer-strip,#wheel-strip{height:100%;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:10px;background:linear-gradient(105deg,#ffbf65,#ffa640)}
+#timer-strip{width:696px}
+#wheel-strip{flex:1;min-width:0}
+#activity-tools button{padding:7px 10px;white-space:nowrap}
+#activity-tools button:disabled{opacity:.55;cursor:default}
+#clock{font:700 32px/1 Calibri,Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:78px;text-align:center;border-right:1px solid #b76b27;padding-right:8px}
+#timer-note,#group-inline{font-size:16px;font-weight:700;white-space:nowrap}
+#timer-note{margin-left:auto}
+.activity{width:680px;max-width:95vw;max-height:95vh;overflow:auto;border:0;border-radius:20px;padding:24px;text-align:center;color:var(--navy);box-shadow:0 16px 60px #0005}
+.activity::backdrop{background:#0f2a47bb}
+.activity h2{margin:0 42px 10px;font-size:30px}
+.close-tool{position:absolute;right:12px;top:12px}
+.tool-actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tool-actions button{font-size:18px}
+.tool-actions button:disabled{opacity:.55;cursor:default}
+#clock.expired,#timer-note.expired{color:#a32923}
+#wheel-result{font-size:22px;font-weight:700;margin:8px 0}
+.wheel-frame{position:relative;width:min(340px,75vw,48vh);margin:16px auto 0}
+.wheel-frame::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border:solid transparent;border-width:30px 14px 0;border-top-color:#182946;filter:drop-shadow(0 1px 1px #fff)}
+#wheel{display:block;width:100%;aspect-ratio:1;transition:transform 3.2s cubic-bezier(.13,.63,.12,1)}
+@media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}}
+
+#fsb{position:absolute;right:64px;bottom:10px;padding:5px 12px;font-size:14px}
+#fs{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,#12304f 0%,#1c9aab 55%,#c8782a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff;text-align:center;padding:20px}
+#fs h2{margin:0;font:700 clamp(30px,5vw,56px) Cambria,Georgia,serif}
+#fs p{margin:0;font-size:clamp(16px,2vw,22px);color:#fff1dc}
+#fs button.go{font-size:clamp(18px,2.4vw,28px);padding:16px 34px;border-radius:14px;background:#ffd54a;color:#12304f;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#fs a{color:#fff;text-decoration:underline;cursor:pointer;font-size:15px}
+
+/* Responsive: keep original desktop design; allow reading and editing on small screens. */
+@media (max-width: 1050px), (pointer: coarse) and (max-height: 750px) {
+ html,body{height:auto;min-height:100%;overflow:auto;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #stage{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:100vh;transform:none!important;overflow:visible;padding:16px;display:flex;flex-direction:column;gap:12px}
+ #stage>.lab,#stage>h1,#ctl,#activity-tools,#stage>.row,#sen,#gen,#know,#fsb,#stage>.ft{position:static;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;min-width:0}
+ #stage>h1{white-space:normal;font-size:clamp(26px,4.5vw,42px);line-height:1.15}
+ #ctl{flex-wrap:wrap;gap:8px} #sc:empty{display:none}
+ button,#fsb,#activity-tools button{min-height:44px;touch-action:manipulation;font-size:16px}
+ #activity-tools{display:flex;flex-wrap:wrap;gap:8px}
+ #timer-strip,#wheel-strip{width:100%;flex:1 1 100%;height:auto;min-height:52px;padding:10px 12px;flex-wrap:wrap;gap:8px}
+ #timer-strip strong{flex:1 1 150px;font-size:16px}
+ #timer-note,#group-inline{white-space:normal;overflow-wrap:anywhere;margin-left:0}
+ #stage>.row{display:block;padding:14px 12px;font-size:clamp(23px,4vw,36px);line-height:1.6;white-space:normal}
+ .row .cell.e{display:inline-block;vertical-align:middle;width:clamp(65px,18vw,128px);height:auto;min-height:48px;line-height:1.5;font-size:clamp(22px,4vw,32px);margin:0 6px}
+ .row .cell.teal{display:block;width:100%;height:auto;min-height:48px;line-height:1.5;margin:8px 0 0;font-size:clamp(24px,4vw,32px)}
+ .cell{overflow-wrap:anywhere;white-space:normal;overflow:visible;padding:4px 8px;scroll-margin:16px}
+ #sen{font-size:20px;line-height:1.9}
+ #sen .cell.in{width:auto;min-width:min(150px,100%);max-width:100%;height:auto;min-height:44px;line-height:1.5;font-size:20px;white-space:normal}
+ #gen{padding:18px 16px} #fm{max-width:100%} #fm .t{font-size:clamp(26px,7vw,44px);line-height:1.3}
+ #gen .cell.multi{height:auto;min-height:170px;overflow:visible;overflow-wrap:anywhere}
+ #know{padding:12px;font-size:18px;overflow-wrap:anywhere}
+ #fsb{align-self:flex-end;width:auto} #stage>.ft{line-height:1.5}
+ #fs{overflow:auto;justify-content:safe center;padding:20px;gap:12px} #fs h2{font-size:clamp(26px,6vw,40px)} #fs a{padding:10px}
+ .activity{width:min(680px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:16px;margin:auto;overscroll-behavior:contain}
+ .activity h2{font-size:clamp(20px,5vw,30px);margin:0 48px 10px 0;text-align:left}
+ .wheel-frame{width:min(340px,75vw,48vh);max-width:100%} #wheel-result{font-size:20px}
+}
+/* The original desktop answer panel also needs room for the revealed definition. */
+@media (min-width: 1051px) and (pointer: fine) {
+ #gen:has(#defans.on) .cell.multi{height:116px}
+}
+
+
+/* Khóa xem đáp án, giữ nguyên vị trí và kích thước nút */
+#sa:disabled{opacity:.55;cursor:not-allowed}
+#defans{display:none!important}
+</style>
+</head>
+<body>
+<div id="fs"><p>HÓA HỌC 12 · BÀI 15 · HOẠT ĐỘNG 1 · CẶP OXI HÓA – KHỬ</p><h2>Cặp oxi hóa – khử của kim loại</h2>
+<button class="go" id="fsgo" autofocus>⛶ VÀO TOÀN MÀN HÌNH</button><p>Bấm nút này hoặc nhấn phím Enter để bắt đầu</p><a id="fsno">Tiếp tục không toàn màn hình</a></div>
+<div id="stage">
+  <div class="lab">HOẠT ĐỘNG 1 · CẶP OXI HÓA – KHỬ</div>
+  <h1>Cặp oxi hóa – khử của kim loại</h1>
+
+  <div id="ctl">
+    <span id="sc"></span>
+    <button id="ck">Kiểm tra</button>
+    <button id="sa" class="alt" disabled title="Chức năng xem đáp án đã được khóa">Xem đáp án</button>
+    <button id="rs" class="alt">Làm lại</button>
+  </div>
+
+  <div id="activity-tools">
+    <section id="timer-strip" aria-label="Đồng hồ thí nghiệm 120 giây">
+      <span id="clock" role="timer" aria-label="Thời gian còn lại">02:00</span>
+      <strong>Thí nghiệm · Quan sát · Ghi chép</strong>
+      <button id="timer-toggle" type="button">Bắt đầu</button>
+      <button id="timer-reset" type="button" class="alt">Đặt lại</button>
+      <span id="timer-note" role="status">Sẵn sàng</span>
+    </section>
+    <section id="wheel-strip" aria-label="Vòng quay chọn nhóm phát biểu">
+      <button id="open-wheel" type="button">Quay 8 nhóm</button>
+      <span id="group-inline" role="status">Chọn nhóm phát biểu</span>
+    </section>
+  </div>
+  <div class="row" style="top:164px">Al<sup>3+</sup> +<span class="cell e" data-ph="ne" data-t="e" data-ans="3e-|3e"></span>⇌ Al<span class="r cell teal" data-ph="Cặp oxi hóa – khử" data-t="ion" data-ans="Al3+/Al"></span></div>
+  <div class="row" style="top:266px">Zn<sup>2+</sup> +<span class="cell e" data-ph="ne" data-t="e" data-ans="2e-|2e"></span>⇌ Zn<span class="r cell teal" data-ph="Cặp oxi hóa – khử" data-t="ion" data-ans="Zn2+/Zn"></span></div>
+  <div class="row" style="top:368px">Cu<sup>2+</sup> +<span class="cell e" data-ph="ne" data-t="e" data-ans="2e-|2e"></span>⇌ Cu<span class="r cell teal" data-ph="Cặp oxi hóa – khử" data-t="ion" data-ans="Cu2+/Cu"></span></div>
+
+  <div id="sen">Kim loại (Al, Zn, Cu) đóng vai trò<span class="cell in" data-ph="điền vào đây" data-t="txt" data-ans="dạng khử|chất khử"></span>; ion kim loại (Al<sup>3+</sup>, Zn<sup>2+</sup>, Cu<sup>2+</sup>) đóng vai trò<span class="cell in" data-ph="điền vào đây" data-t="txt" data-ans="dạng oxi hóa|chất oxi hóa"></span>.</div>
+
+  <div id="gen">
+    <h2>Tổng quát</h2>
+    <div id="fm"><div class="t">M<sup>n+</sup> + ne ⇌ M</div><div class="l"><span>dạng oxi hóa</span><span>dạng khử</span></div></div>
+    <div class="cell multi" data-ph="Em ghi định nghĩa cặp oxi hóa – khử vào đây…"></div>
+    <div id="defans">Dạng oxi hóa (M<sup>n+</sup>) và dạng khử (M) của cùng một kim loại tạo nên cặp oxi hóa – khử M<sup>n+</sup>/M.</div>
+  </div>
+
+  <div id="know"><b>Em có biết:</b> dạng oxi hóa, dạng khử có thể là ion đa nguyên tử, phân tử: Fe<sup>3+</sup>/Fe<sup>2+</sup>; [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>/Ag; AgCl/Ag. Phi kim cũng có cặp oxi hóa – khử: 2H<sup>+</sup>/H<sub>2</sub>; Cl<sub>2</sub>/2Cl<sup>−</sup>.</div>
+  <button id="fsb" class="alt" title="Bật/tắt toàn màn hình">⛶ Toàn màn hình</button>
+  <div class="ft">Bài 15. Thế điện cực và nguồn điện hóa học · Hóa học 12</div>
+</div>
+
+
+<dialog class="activity" id="vong-quay" aria-labelledby="wheel-title">
+  <form method="dialog"><button class="close-tool alt" aria-label="Đóng vòng quay">✕</button></form>
+  <h2 id="wheel-title">Chọn nhóm phát biểu</h2>
+  <div class="wheel-frame"><canvas id="wheel" width="680" height="680" aria-label="Vòng quay gồm nhóm 1 đến nhóm 8"></canvas></div>
+  <p id="wheel-result" role="status">Nhấn Quay để chọn một nhóm.</p>
+  <div class="tool-actions"><button id="spin" type="button">Quay</button></div>
+</dialog>
+<script>
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* Hiển thị chỉ số: Al3+ → Al³⁺ (trên), H2 → H₂ (dưới); cũng nhận ^ và _ */
+function sup(t){return '<sup>'+t.replace(/-/g,'−')+'</sup>'}
+function render(raw){
+  var s=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  return s.replace(/\^([A-Za-z0-9+\-−]+)|_([A-Za-z0-9]+)|([A-Za-zÀ-ỹ\)\]])(\d*[+\-−](?![A-Za-z0-9])|\d+)/g,function(m,a,b,c,d){
+    if(a)return sup(a);
+    if(b)return '<sub>'+b+'</sub>';
+    return c+(/[+\-−]$/.test(d)?sup(d):'<sub>'+d+'</sub>');
+  });
+}
+var cells=[].slice.call(document.querySelectorAll('.cell'));
+cells.forEach(function(c){
+  var multi=c.classList.contains('multi');
+  c.contentEditable='true';c.spellcheck=false;c.dataset.raw='';
+  c.addEventListener('focus',function(){c.textContent=c.dataset.raw;c.classList.remove('ok','bad')});
+  c.addEventListener('blur',function(){c.dataset.raw=c.textContent.trim();c.innerHTML=render(c.dataset.raw)});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'&&!multi){e.preventDefault();c.blur()}});
+  c.addEventListener('paste',function(e){e.preventDefault();var t=e.clipboardData.getData('text');if(!multi)t=t.replace(/\n/g,' ');document.execCommand('insertText',false,t)});
+});
+
+/* Toàn màn hình (trình duyệt chỉ cho phép sau một cú bấm) */
+function isFS(){return document.fullscreenElement||document.webkitFullscreenElement}
+function enterFS(){var d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen||d.msRequestFullscreen;try{var r=f&&f.call(d);if(r&&r.catch)r.catch(function(){})}catch(e){}}
+function exitFS(){var f=document.exitFullscreen||document.webkitExitFullscreen;try{f&&f.call(document)}catch(e){}}
+function closeFs(){$('fs').style.display='none'}
+$('fsgo').onclick=function(){enterFS();closeFs()};$('fsno').onclick=closeFs;
+addEventListener('keydown',function(e){if($('fs').style.display!=='none'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enterFS();closeFs()}});
+$('fsb').onclick=function(){isFS()?exitFS():enterFS()};
+document.addEventListener('fullscreenchange',fit);document.addEventListener('webkitfullscreenchange',fit);
+/* Gõ xong, rê chuột ra khỏi ô (hoặc bấm chỗ khác) thì chỉ số trên/dưới tự hiện: Zn2+/Zn -> Zn²⁺/Zn */
+var lastKey=0;document.addEventListener('keydown',function(){lastKey=Date.now()},true);
+cells.forEach(function(el){var tm=null;
+  el.addEventListener('mouseleave',function(){clearTimeout(tm);tm=setTimeout(function f(){if(document.activeElement!==el)return;if(Date.now()-lastKey>500)el.blur();else tm=setTimeout(f,250)},300)});
+  el.addEventListener('mouseenter',function(){clearTimeout(tm)});
+  el.addEventListener('focus',function(){var r=document.createRange(),sl=getSelection();r.selectNodeContents(el);r.collapse(false);sl.removeAllRanges();sl.addRange(r)})});
+document.addEventListener('pointerdown',function(e){var a=document.activeElement;if(a&&a.isContentEditable&&!a.contains(e.target))a.blur()},true);
+
+/* Chuẩn hóa để chấm */
+function norm(s,t){
+  s=s.normalize('NFC').replace(/⁺/g,'+').replace(/[⁻−–]/g,'-').replace(/²/g,'2').replace(/³/g,'3');
+  if(t==='txt')return s.toLowerCase().replace(/\s+/g,' ').replace(/[.;,\s]+$/,'').trim();
+  s=s.replace(/[\^_{}\s]/g,'');
+  if(t==='e')s=s.replace(/-$/,'');
+  return s;
+}
+function ok(c){var t=c.dataset.t,v=norm(c.dataset.raw||'',t);if(!v)return null;
+  return c.dataset.ans.split('|').some(function(a){return norm(a,t)===v})}
+var gradable=cells.filter(function(c){return c.dataset.t});
+$('ck').onclick=function(){
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  var n=0;
+  gradable.forEach(function(c){var r=ok(c);c.classList.remove('ok','bad');if(r===true){c.classList.add('ok');n++}else c.classList.add('bad')});
+  $('sc').textContent='Đúng '+n+'/'+gradable.length+' ô';
+};
+var mine=null;
+function setRaw(c,v){c.dataset.raw=v;c.innerHTML=render(v)}
+$('sa').onclick=null;
+$('rs').onclick=function(){
+  cells.forEach(function(c){c.dataset.raw='';c.innerHTML='';c.classList.remove('ok','bad')});
+  mine=null;$('defans').classList.remove('on');$('sa').textContent='Xem đáp án';$('sc').textContent='';
+};
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const wheelDialog = get('vong-quay');
+
+  const duration = 120000;
+  let remaining = duration;
+  let deadline = 0;
+  let ticker = null;
+  const clock = get('clock');
+  const toggle = get('timer-toggle');
+  const note = get('timer-note');
+
+  function displayTime() {
+    const seconds = Math.ceil(remaining / 1000);
+    clock.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') +
+      ':' + String(seconds % 60).padStart(2, '0');
+    clock.classList.toggle('expired', seconds === 0);
+    note.classList.toggle('expired', seconds === 0);
+  }
+  function stopTicker() {
+    clearInterval(ticker);
+    ticker = null;
+  }
+  function tick() {
+    remaining = Math.max(0, deadline - performance.now());
+    displayTime();
+    if (remaining === 0) {
+      stopTicker();
+      note.textContent = 'Hết giờ!';
+      toggle.textContent = 'Bắt đầu lại';
+    }
+  }
+  toggle.onclick = () => {
+    if (ticker !== null) {
+      tick();
+      if (remaining === 0) return;
+      stopTicker();
+      note.textContent = 'Đã tạm dừng';
+      toggle.textContent = 'Tiếp tục';
+      return;
+    }
+    if (remaining === 0) remaining = duration;
+    deadline = performance.now() + remaining;
+    note.textContent = 'Đang đếm ngược';
+    toggle.textContent = 'Tạm dừng';
+    ticker = setInterval(tick, 100);
+    tick();
+  };
+  get('timer-reset').onclick = () => {
+    stopTicker();
+    remaining = duration;
+    displayTime();
+    note.textContent = 'Sẵn sàng';
+    toggle.textContent = 'Bắt đầu';
+  };
+
+  const wheel = get('wheel');
+  const ctx = wheel.getContext('2d');
+  const spin = get('spin');
+  const result = get('wheel-result');
+  const sectors = ['#214b70', '#166b72', '#8c4e23', '#475887',
+                   '#246353', '#854356', '#4d6482', '#6b5186'];
+  const step = Math.PI / 4;
+  ctx.translate(340, 340);
+  sectors.forEach((color, index) => {
+    const center = -Math.PI / 2 + index * step;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 332, center - step / 2, center + step / 2);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 46px Calibri, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(index + 1), 232 * Math.cos(center), 232 * Math.sin(center));
+  });
+  ctx.beginPath();
+  ctx.arc(0, 0, 27, 0, 2 * Math.PI);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+
+  const openWheel = get('open-wheel');
+  const groupInline = get('group-inline');
+  openWheel.onclick = () => {
+    wheelDialog.showModal();
+    if (!spin.disabled) spin.click();
+  };
+  let rotation = 0;
+  spin.onclick = () => {
+    const number = new Uint32Array(1);
+    crypto.getRandomValues(number);
+    const group = number[0] % sectors.length;
+    const target = (360 - group * 45) % 360;
+    rotation += 360 * 5 + (target - rotation % 360 + 360) % 360;
+    spin.disabled = true;
+    result.textContent = 'Đang quay…';
+    groupInline.textContent = 'Đang quay…';
+    // Commit the wheel's visible starting position before the first spin.
+    wheel.getBoundingClientRect();
+    wheel.style.transform = 'rotate(' + rotation + 'deg)';
+    const finish = () => {
+      clearTimeout(fallback);
+      wheel.removeEventListener('transitionend', finish);
+      result.textContent = 'Mời Nhóm ' + (group + 1) + ' phát biểu!';
+      groupInline.textContent = result.textContent;
+      spin.disabled = false;
+    };
+    const fallback = setTimeout(finish, 3400);
+    wheel.addEventListener('transitionend', finish, {once:true});
+  };
+})();
+</script>
+</body>
+</html>
